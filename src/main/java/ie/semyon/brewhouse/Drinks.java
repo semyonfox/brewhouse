@@ -22,7 +22,7 @@ public final class Drinks {
 		new MobEffectInstance(MobEffects.REGENERATION, 400),
 		new MobEffectInstance(MobEffects.NAUSEA, 200));
 
-	// matches custom_color in the whiskey brewing data so barrel-aged bottles look the same
+	// whiskey has no brewing recipe to carry a custom_color, so barrel aging sets this amber itself
 	public static final int WHISKEY_COLOR = 0xC67A1E;
 
 	private Drinks() {
