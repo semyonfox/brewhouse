@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "brewhouse:splash_twelve_year_whiskey"
+  },
+  "reagent": {
+    "item": "minecraft:dragon_breath"
+  },
+  "output": {
+    "id": "brewhouse:lingering_twelve_year_whiskey"
+  }
+}

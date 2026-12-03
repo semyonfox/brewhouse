@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:wash",
+  "criteria": {
+    "stout": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:stout"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:stout"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.stout.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.stout.description"
+    }
+  },
+  "requirements": [
+    [
+      "stout"
+    ]
+  ]
+}

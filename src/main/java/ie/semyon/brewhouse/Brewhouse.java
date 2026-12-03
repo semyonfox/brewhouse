@@ -13,6 +13,7 @@ public class Brewhouse implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Slippery.init();
 		Drinks.init();
 		BarrelAging.init();
 	}

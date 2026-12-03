@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "brewhouse:wash"
+  },
+  "reagent": {
+    "item": "minecraft:beetroot"
+  },
+  "output": {
+    "id": "brewhouse:red_ale"
+  }
+}

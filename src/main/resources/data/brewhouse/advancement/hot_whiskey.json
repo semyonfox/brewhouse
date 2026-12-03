@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:whiskey",
+  "criteria": {
+    "hot_whiskey": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:hot_whiskey"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:hot_whiskey"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.hot_whiskey.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.hot_whiskey.description"
+    }
+  },
+  "requirements": [
+    [
+      "hot_whiskey"
+    ]
+  ]
+}

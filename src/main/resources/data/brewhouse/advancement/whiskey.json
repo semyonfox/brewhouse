@@ -1,0 +1,32 @@
+{
+  "parent": "brewhouse:poitin",
+  "criteria": {
+    "whiskey": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:whiskey"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:whiskey"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.whiskey.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.whiskey.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "whiskey"
+    ]
+  ]
+}

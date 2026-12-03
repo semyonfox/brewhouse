@@ -7,6 +7,9 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"ie.semyon.brewhouse.test.BrewhouseGameTests"
+		],
+		"fabric-client-gametest": [
+			"ie.semyon.brewhouse.test.BrewhouseClientGameTest"
 		]
 	},
 	"depends": {

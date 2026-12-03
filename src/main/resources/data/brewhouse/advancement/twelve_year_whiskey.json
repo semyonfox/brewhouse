@@ -1,0 +1,32 @@
+{
+  "parent": "brewhouse:whiskey",
+  "criteria": {
+    "twelve_year_whiskey": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:twelve_year_whiskey"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:twelve_year_whiskey"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.twelve_year_whiskey.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.twelve_year_whiskey.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "twelve_year_whiskey"
+    ]
+  ]
+}

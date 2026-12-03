@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:wash",
+  "criteria": {
+    "poitin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:poitin"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:poitin"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.poitin.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.poitin.description"
+    }
+  },
+  "requirements": [
+    [
+      "poitin"
+    ]
+  ]
+}

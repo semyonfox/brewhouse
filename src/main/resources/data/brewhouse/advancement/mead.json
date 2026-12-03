@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:root",
+  "criteria": {
+    "mead": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:mead"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:mead"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.mead.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.mead.description"
+    }
+  },
+  "requirements": [
+    [
+      "mead"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:root",
+  "criteria": {
+    "cider": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:cider"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:cider"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.cider.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.cider.description"
+    }
+  },
+  "requirements": [
+    [
+      "cider"
+    ]
+  ]
+}

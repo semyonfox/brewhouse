@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "brewhouse:whiskey"
+  },
+  "reagent": {
+    "item": "minecraft:cocoa_beans"
+  },
+  "output": {
+    "id": "brewhouse:irish_coffee"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:whiskey",
+  "criteria": {
+    "cask_strength_whiskey": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:cask_strength_whiskey"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:cask_strength_whiskey"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.cask_strength_whiskey.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.cask_strength_whiskey.description"
+    }
+  },
+  "requirements": [
+    [
+      "cask_strength_whiskey"
+    ]
+  ]
+}

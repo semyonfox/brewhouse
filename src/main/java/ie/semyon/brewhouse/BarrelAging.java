@@ -4,22 +4,19 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.List;
-import java.util.Optional;
-
-// poitín left in a vanilla barrel turns into whiskey
+// poitín left in a vanilla barrel turns into whiskey, and whiskey left longer turns into 12 year
 public final class BarrelAging {
 	// three in-game days, a nod to irish whiskey needing three years in the cask
 	public static final int WHISKEY_AGE_TICKS = 3 * 24000;
+	// counted from when it went in as poitín, like a real age statement
+	public static final int TWELVE_YEAR_AGE_TICKS = 12 * 24000;
 	private static final int CHECK_INTERVAL = 20;
 
 	// ticks spent in a barrel, so age only counts while the bottle is actually in one
@@ -39,14 +36,23 @@ public final class BarrelAging {
 		boolean changed = false;
 		for (int slot = 0; slot < barrel.getContainerSize(); slot++) {
 			ItemStack stack = barrel.getItem(slot);
-			PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-			if (!stack.is(Items.POTION) || contents == null || !contents.is(Drinks.POITIN)) {
+			Item next;
+			int readyAt;
+			if (stack.is(Drinks.POITIN)) {
+				next = Drinks.WHISKEY;
+				readyAt = WHISKEY_AGE_TICKS;
+			} else if (stack.is(Drinks.WHISKEY)) {
+				next = Drinks.TWELVE_YEAR_WHISKEY;
+				readyAt = TWELVE_YEAR_AGE_TICKS;
+			} else {
 				continue;
 			}
 
 			int age = stack.getOrDefault(BARREL_AGE, 0) + CHECK_INTERVAL;
-			if (age >= WHISKEY_AGE_TICKS) {
-				barrel.setItem(slot, whiskey());
+			if (age >= readyAt) {
+				ItemStack aged = new ItemStack(next);
+				aged.set(BARREL_AGE, age);
+				barrel.setItem(slot, aged);
 			} else {
 				stack.set(BARREL_AGE, age);
 			}
@@ -56,12 +62,6 @@ public final class BarrelAging {
 		if (changed) {
 			barrel.setChanged();
 		}
-	}
-
-	private static ItemStack whiskey() {
-		ItemStack stack = new ItemStack(Items.POTION);
-		stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.of(Drinks.WHISKEY), Optional.of(Drinks.WHISKEY_COLOR), List.of(), Optional.empty()));
-		return stack;
 	}
 
 	static void init() {

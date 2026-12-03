@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "brewhouse:stout"
+  },
+  "reagent": {
+    "item": "minecraft:sugar"
+  },
+  "output": {
+    "id": "brewhouse:milk_stout"
+  }
+}

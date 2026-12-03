@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:stout",
+  "criteria": {
+    "milk_stout": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:milk_stout"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:milk_stout"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.milk_stout.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.milk_stout.description"
+    }
+  },
+  "requirements": [
+    [
+      "milk_stout"
+    ]
+  ]
+}

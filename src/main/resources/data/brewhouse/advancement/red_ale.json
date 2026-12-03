@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:wash",
+  "criteria": {
+    "red_ale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:red_ale"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:red_ale"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.red_ale.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.red_ale.description"
+    }
+  },
+  "requirements": [
+    [
+      "red_ale"
+    ]
+  ]
+}

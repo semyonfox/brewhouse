@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:whiskey",
+  "criteria": {
+    "irish_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:irish_coffee"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:irish_coffee"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.irish_coffee.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.irish_coffee.description"
+    }
+  },
+  "requirements": [
+    [
+      "irish_coffee"
+    ]
+  ]
+}

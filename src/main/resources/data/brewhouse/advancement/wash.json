@@ -1,0 +1,31 @@
+{
+  "parent": "brewhouse:root",
+  "criteria": {
+    "wash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "brewhouse:wash"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:wash"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.wash.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.wash.description"
+    }
+  },
+  "requirements": [
+    [
+      "wash"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "brewing_stand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:brewing_stand"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "brewhouse:stout"
+    },
+    "title": {
+      "translate": "advancements.brewhouse.root.title"
+    },
+    "description": {
+      "translate": "advancements.brewhouse.root.description"
+    },
+    "background": "minecraft:block/spruce_planks",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "requirements": [
+    [
+      "brewing_stand"
+    ]
+  ]
+}
