@@ -1,11 +1,14 @@
 package ie.semyon.brewhouse.test;
 
 import ie.semyon.brewhouse.BarrelAging;
+import ie.semyon.brewhouse.Brewhouse;
 import ie.semyon.brewhouse.Drinks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +60,20 @@ public class BrewhouseGameTests {
 			helper.assertTrue(stack.getOrDefault(BarrelAging.BARREL_AGE, 0) > 0, "poitín in a barrel should be aging");
 			helper.succeed();
 		});
+	}
+
+	// design rule: drinks are potions, the still is the brewing stand and the cask is the barrel
+	@GameTest
+	public void addsNoBlocksOrItems(GameTestHelper helper) {
+		assertNoModEntries(helper, BuiltInRegistries.BLOCK);
+		assertNoModEntries(helper, BuiltInRegistries.ITEM);
+		assertNoModEntries(helper, BuiltInRegistries.BLOCK_ENTITY_TYPE);
+		helper.succeed();
+	}
+
+	private static void assertNoModEntries(GameTestHelper helper, Registry<?> registry) {
+		var ours = registry.keySet().stream().filter(id -> id.getNamespace().equals(Brewhouse.MOD_ID)).toList();
+		helper.assertTrue(ours.isEmpty(), "brewhouse should reuse vanilla, found " + ours);
 	}
 
 	private static void assertBrews(GameTestHelper helper, Holder<Potion> input, Item reagent, Holder<Potion> expected) {
